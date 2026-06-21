@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="词块拆解">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>词块拆解 · chunk decoder</title>
+<style>
+  :root{
+    --canvas:#f4f6f8; --stage:#ffffff; --ink:#1b1f27; --muted:#6b7280;
+    --line:#e6e9ee; --accent:#4f46e5; --accent-soft:#eef0fd; --warn:#b45309;
+    --warn-soft:#fff7ed; --warn-line:#f59e0b;
+    /* category colours — grouped by type so colour carries meaning */
+    --c-consonant-blend:#2563eb; --c-digraph-trigraph:#0e7490;
+    --c-final-consonant-cluster:#4338ca; --c-consonant-le:#0f766e;
+    --c-final-stable-syllable:#0d9488;
+    --c-vowel-team:#ea580c; --c-r-controlled:#dc2626;
+    --c-magic-e:#db2777; --c-rime:#d97706;
+    --c-affix-suffix:#15803d; --c-syllable:#7c3aed;
+    --c-excluded:#b45309;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--canvas); color:var(--ink); font-family:var(--sans);
+    line-height:1.5; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
+    padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+            calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  }
+  .wrap{max-width:620px;margin:0 auto}
+  header{margin:6px 0 18px}
+  h1{font-size:19px;font-weight:650;letter-spacing:.2px;margin:0}
+  h1 .en{font-family:var(--mono);color:var(--muted);font-weight:500;font-size:14px;margin-left:8px}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+  /* data banner */
+  #banner{display:none;background:var(--warn-soft);border:1px solid #fed7aa;color:#9a3412;
+    border-radius:10px;padding:12px 14px;font-size:13.5px;margin-bottom:16px}
+  #banner.show{display:block}
+  #banner .row{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+  #banner label{display:inline-flex;align-items:center;font-weight:600;color:var(--accent);
+    cursor:pointer;min-height:44px}
+  #banner input[type=file]{display:none}
+  #retry{min-height:44px}
+
+  /* input row */
+  .inputrow{display:flex;gap:8px}
+  #word{flex:1;font-family:var(--mono);font-size:18px;padding:13px 14px;border:1.5px solid var(--line);
+    border-radius:11px;background:#fff;color:var(--ink);min-width:0;min-height:48px}
+  #word::placeholder{color:#9aa1ac;font-family:var(--sans);font-size:15px}
+  #word:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  #word:disabled{background:#f1f3f6;color:#9aa1ac}
+  #go{font-family:var(--sans);font-size:15px;font-weight:600;border:none;border-radius:11px;
+    background:var(--accent);color:#fff;padding:0 20px;cursor:pointer;min-height:48px;min-width:64px}
+  #go:disabled{opacity:.5;cursor:default}
+  #go:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+  #go:active{transform:translateY(1px)}
+
+  /* stage / hero */
+  .stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;
+    padding:30px 22px 24px;margin-top:16px;box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.05)}
+  .empty{color:var(--muted);font-size:14.5px;text-align:center;padding:14px 0}
+  .word{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 6px;font-family:var(--mono)}
+  .seg{display:inline-flex;flex-direction:column;align-items:center;border:none;background:none;
+    padding:0;margin:0;font-family:var(--mono)}
+  .seg .let{font-size:clamp(30px,9vw,44px);font-weight:500;line-height:1.08;letter-spacing:1px;
+    padding:0 1px 3px;color:var(--ink)}
+  .seg .ipa{font-size:13px;line-height:1.4;margin-top:5px;min-height:18px;color:var(--muted)}
+  .seg-plain .let{color:#2b313b}
+  button.seg{cursor:pointer;min-height:44px}
+  button.seg .let{border-bottom:3px solid var(--c)}
+  button.seg .ipa{color:var(--c);font-weight:600}
+  /* magic-e: vowel + silent e share the colour; middle consonant stays plain */
+  button.seg.magic .let{border-bottom:3px solid var(--c-magic-e)}
+  button.seg.magic .ipa{color:var(--c-magic-e)}
+  button.seg.magic-e .let{border-bottom:3px dashed var(--c-magic-e)}
+  button.seg.magic-e .ipa{color:var(--c-magic-e);font-weight:600}
+  /* slippery spelling: dotted warn underline */
+  button.seg.seg-warn .let{border-bottom:3px dotted var(--warn-line)}
+  button.seg.seg-warn .ipa{color:var(--warn)}
+  button.seg:hover .let{background:color-mix(in srgb,var(--c,#888) 12%,transparent)}
+  button.seg:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .anim .seg{animation:rise .32s both}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:14px;text-align:center}
+  .hint.miss{color:var(--warn)}
+
+  /* family / readings panel */
+  #panel{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;
+    padding:16px 16px 14px;display:none}
+  #panel.show{display:block}
+  .p-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .p-pat{font-family:var(--mono);font-size:24px;font-weight:600}
+  .p-ipa{font-family:var(--mono);font-size:16px;color:var(--accent)}
+  .p-meta{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .p-label{font-size:12.5px;color:var(--muted);margin:13px 0 7px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:14px;border:1px solid var(--line);background:#fafbfc;
+    border-radius:8px;padding:0 12px;cursor:pointer;color:var(--ink);min-height:44px;
+    display:inline-flex;align-items:center}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip:focus-visible{outline:2px solid var(--accent-soft);outline-offset:1px}
+  .readings{font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+
+  /* feedback */
+  #fb{margin-top:16px;display:none}
+  #fb.show{display:block}
+  #fb .q{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .fbtn{font-family:var(--sans);font-size:13.5px;border:1px solid var(--line);background:#fff;
+    border-radius:9px;padding:0 14px;cursor:pointer;color:var(--ink);margin:0 7px 7px 0;min-height:44px}
+  .fbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .fbtn:focus-visible{outline:2px solid var(--accent-soft)}
+
+  /* legend */
+  details.legend{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  details.legend summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none;
+    min-height:44px;display:flex;align-items:center}
+  details.legend summary::-webkit-details-marker{display:none}
+  details.legend summary::before{content:"▸ ";color:var(--muted)}
+  details.legend[open] summary::before{content:"▾ "}
+  .leg-group{margin-top:12px}
+  .leg-group h4{font-size:11.5px;color:var(--muted);font-weight:600;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+  .leg-row{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .leg-item{display:flex;align-items:center;gap:6px;font-size:13px}
+  .leg-line{width:18px;height:0;border-bottom:3px solid var(--c)}
+  .leg-line.dotted{border-bottom-style:dotted}
+  .leg-line.dashed{border-bottom-style:dashed}
+
+  /* footer / log */
+  footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  footer .grow{flex:1}
+  .lbtn{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:#fff;
+    border-radius:8px;padding:0 14px;cursor:pointer;color:var(--ink);min-height:44px}
+  .lbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .lbtn:disabled{opacity:.45;cursor:default}
+  .ver{font-family:var(--mono);font-size:11.5px;color:#aab1bd}
+
+  /* copy fallback overlay */
+  #copybox{position:fixed;inset:0;background:rgba(15,20,30,.45);display:none;
+    align-items:center;justify-content:center;padding:20px;z-index:20}
+  #copybox.show{display:flex}
+  #copybox .card{background:#fff;border-radius:14px;padding:16px;max-width:560px;width:100%;
+    max-height:80vh;display:flex;flex-direction:column;gap:10px}
+  #copybox .card h3{margin:0;font-size:15px}
+  #copybox textarea{width:100%;flex:1;min-height:200px;font-family:var(--mono);font-size:12px;
+    border:1px solid var(--line);border-radius:8px;padding:10px;resize:none}
+  #copybox .actions{display:flex;justify-content:flex-end;gap:8px}
+
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;font-size:13.5px;padding:10px 16px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (prefers-reduced-motion:reduce){.anim .seg{animation:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>词块拆解<span class="en">chunk decoder</span></h1>
+    <div class="sub">输入一个英文单词,看它由哪些<b>经真实发音验证</b>的词块组成,并探索用了同一个块的词。</div>
+  </header>
+
+  <div id="banner">
+    <span id="banner-msg">没能加载词块数据。</span>
+    <div class="row">
+      <button id="retry" class="lbtn">重试</button>
+      <label for="pick-chunks">选择 chunks.json</label>
+      <label for="pick-words">选择 word_chunks.json</label>
+    </div>
+    <input id="pick-chunks" type="file" accept=".json,application/json">
+    <input id="pick-words" type="file" accept=".json,application/json">
+  </div>
+
+  <div class="inputrow">
+    <input id="word" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+           autocorrect="off" inputmode="latin" enterkeyhint="search"
+           placeholder="加载中…" disabled>
+    <button id="go" disabled>拆解</button>
+  </div>
+
+  <div class="stage">
+    <div id="result"><div class="empty">正在加载词块数据…</div></div>
+    <div id="hint" class="hint" style="display:none">点任意带色词块,看它的读音和同块词。</div>
+  </div>
+
+  <div id="panel"></div>
+
+  <div id="fb">
+    <div class="q">这个拆解……</div>
+    <button class="fbtn" data-t="mis-segmented">切错了</button>
+    <button class="fbtn" data-t="missing-chunk">少了一个块</button>
+    <button class="fbtn" data-t="wrong-pron">读音不对</button>
+    <button class="fbtn" data-t="irregular">这词本就不规则</button>
+    <button class="fbtn" data-t="not-listed">未收录此词</button>
+  </div>
+
+  <details class="legend">
+    <summary>颜色含义(按词块类型)</summary>
+    <div id="legend"></div>
+  </details>
+
+  <footer>
+    <span>反馈日志:<b id="logcount">0</b> 条</span>
+    <span class="grow"></span>
+    <button id="export" class="lbtn" disabled>复制反馈日志</button>
+    <button id="clear" class="lbtn" disabled>清空</button>
+    <div style="flex-basis:100%"></div>
+    <span class="ver" id="ver"></span>
+  </footer>
+</div>
+
+<div id="copybox">
+  <div class="card">
+    <h3>复制失败,请手动复制</h3>
+    <div class="note">下面文本框已全选,按 Ctrl/⌘ + C 复制即可。</div>
+    <textarea id="copytext" readonly></textarea>
+    <div class="actions"><button id="copyclose" class="lbtn">关闭</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+// ───────────────────────────────────────────────────────────────────────────
+// Data lives next to the app under ../data (relative path -> works on GitHub
+// Pages with zero config; no hard-coded repo URL).
+const DATA_BASE = "../data/";
+const FETCH_TIMEOUT_MS = 12000;
+// ───────────────────────────────────────────────────────────────────────────
+
+const CAT = {
+  "consonant-blend":        {label:"辅音连缀",       group:"辅音"},
+  "digraph-trigraph":       {label:"合一音组合",     group:"辅音"},
+  "final-consonant-cluster":{label:"词尾辅音群",     group:"辅音"},
+  "consonant-le":           {label:"辅音 + le",      group:"辅音"},
+  "vowel-team":             {label:"元音组合",       group:"元音"},
+  "r-controlled":           {label:"r 控元音",       group:"元音"},
+  "magic-e":                {label:"magic-e",        group:"元音"},
+  "rime":                   {label:"词族韵脚",       group:"元音"},
+  "final-stable-syllable":  {label:"固定词尾",       group:"词尾"},
+  "affix-suffix":           {label:"后缀",           group:"词缀"},
+  // NOTE: former meaning-prefixes (un/bi/tri/over/…) are treated as a neutral
+  // pronunciation block — a "common syllable" read by sound, NOT a structural
+  // prefix. The label must not imply word structure (e.g. tried ≠ tri + ed).
+  "syllable":               {label:"常见音节",       group:"音节"},
+  "excluded":               {label:"⚠ 滑头拼写",     group:"其他"},
+};
+const POS = {initial:"词首",medial:"词中",final:"词尾",any:"任意位置",split:"分离(magic-e)"};
+const cvar = c => `var(--c-${c})`;
+
+let CHUNKS=null;       // full chunks.json
+let WORDS=null;        // word -> segs
+let byId={};           // chunk id -> chunk meta
+let familyIndex={};    // chunk id -> [words] in frequency order
+let current=null, currentMiss=false;
+let LOG=[];
+
+// ── data loading ───────────────────────────────────────────────────────────
+function cache(key,obj){ try{ localStorage.setItem(key, JSON.stringify(obj)); }catch(e){} }
+function readCache(key){ try{ const s=localStorage.getItem(key); return s?JSON.parse(s):null; }catch(e){ return null; } }
+
+async function fetchJSON(url){
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(), FETCH_TIMEOUT_MS);
+  try{
+    const r=await fetch(url,{cache:"no-store",signal:ctrl.signal});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+function installData(chunksDoc, wordsDoc){
+  CHUNKS=chunksDoc; WORDS=wordsDoc.words||{};
+  byId={}; for(const c of CHUNKS.chunks) byId[c.id]=c;
+  // build a frequency-ordered family index from the per-word data itself
+  familyIndex={};
+  for(const w in WORDS){
+    for(const s of WORDS[w]){
+      if(s.id && !s.warn){ (familyIndex[s.id]=familyIndex[s.id]||[]).push(w); }
+    }
+  }
+  document.getElementById("banner").classList.remove("show");
+  document.getElementById("ver").textContent =
+    (CHUNKS.dataVersion?("数据 "+CHUNKS.dataVersion):"") +
+    (wordsDoc.counts?("  ·  "+wordsDoc.counts.words+" 词 / "+(CHUNKS.counts?CHUNKS.counts.confirmed:"?")+" 词块"):"");
+  renderLegend();
+  const inp=document.getElementById("word");
+  inp.disabled=false; inp.placeholder="输入一个英文单词,如 structure";
+  document.getElementById("go").disabled=false;
+  document.getElementById("result").innerHTML=
+    '<div class="empty">还没有拆解。试试 <b>nation</b>、<b>structure</b> 或 <b>restriction</b>。</div>';
+  inp.focus();
+}
+
+async function loadData(){
+  showLoading("正在加载词块数据…");
+  try{
+    const [c,w]=await Promise.all([
+      fetchJSON(DATA_BASE+"chunks.json"),
+      fetchJSON(DATA_BASE+"word_chunks.json"),
+    ]);
+    installData(c,w);
+    cache("chunksData",c); cache("wordsData",w);
+    return;
+  }catch(e){
+    const c=readCache("chunksData"), w=readCache("wordsData");
+    if(c&&w){ installData(c,w); toast("离线:使用上次缓存的数据"); return; }
+    showBanner(e&&e.name==="AbortError" ? "加载超时(网络慢或文件较大)。" : "没能加载词块数据(可能离线或路径不对)。");
+  }
+}
+
+function showBanner(msg){
+  document.getElementById("result").innerHTML=
+    '<div class="empty">词块数据未就绪。请检查网络后重试,或手动选择数据文件。</div>';
+  document.getElementById("banner-msg").textContent=msg;
+  document.getElementById("banner").classList.add("show");
+}
+function showLoading(msg){
+  if(msg) document.getElementById("result").innerHTML='<div class="empty">'+msg+'</div>';
+}
+
+// manual file pickers (offline fallback)
+let pendingChunks=null, pendingWords=null;
+function tryManual(){ if(pendingChunks&&pendingWords){ installData(pendingChunks,pendingWords); cache("chunksData",pendingChunks); cache("wordsData",pendingWords); toast("数据已载入"); } }
+function wirePicker(id, set){
+  document.getElementById(id).addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{ try{ set(JSON.parse(rd.result)); tryManual(); }
+                    catch(err){ toast("文件不是有效的 JSON"); } };
+    rd.readAsText(f);
+  });
+}
+
+// ── DOM helper ───────────────────────────────────────────────────────────────
+function el(tag,cls,txt){ const n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n; }
+
+// ── render ───────────────────────────────────────────────────────────────────
+function normalize(raw){ return (raw||"").toLowerCase().replace(/[^a-z]/g,""); }
+
+function analyze(raw){
+  if(!WORDS){ toast("词块数据尚未就绪"); return; }
+  const word=normalize(raw);
+  const result=document.getElementById("result");
+  result.innerHTML="";
+  if(!word){ result.appendChild(el("div","empty","请输入一个英文单词。")); hideAux(); current=null; return; }
+
+  current=word;
+  const segs=WORDS[word];
+  currentMiss = (segs===undefined);
+
+  if(currentMiss){
+    // not in our verified data -> show the whole word plain, invite feedback
+    const row=el("div","word anim");
+    const seg=el("span","seg seg-plain");
+    seg.appendChild(el("span","let",word));
+    seg.appendChild(el("span","ipa"," "));
+    row.appendChild(seg);
+    result.appendChild(row);
+    result.appendChild(el("div","hint miss","未收录这个词——没有用真实发音验证过,故不拆。可在下方反馈。"));
+    hidePanel();
+    document.getElementById("hint").style.display="none";
+    document.getElementById("fb").classList.add("show");
+    return;
+  }
+
+  const row=el("div","word anim");
+  segs.forEach((s,idx)=>{
+    let seg;
+    if(s.warn){
+      seg=el("button","seg seg-warn");
+      seg.appendChild(el("span","let",s.t));
+      seg.appendChild(el("span","ipa","⚠"));
+      seg.title="读音不稳的拼写,点查看常见读音";
+      seg.addEventListener("click",()=>showWarn(s.id,s.heard));
+    } else if(s.magic==="v"){
+      seg=el("button","seg magic");
+      seg.appendChild(el("span","let",s.t));
+      seg.appendChild(el("span","ipa",s.ipa||""));
+      seg.title="magic-e:被词尾的 e 遥控,读长音";
+      seg.addEventListener("click",()=>showChunk(s.id));
+    } else if(s.magic==="e"){
+      seg=el("button","seg magic-e");
+      seg.appendChild(el("span","let",s.t));
+      seg.appendChild(el("span","ipa","↶"));
+      seg.title="不发音的 e:把前面的元音变成长音";
+      seg.addEventListener("click",()=>showChunk(s.id));
+    } else if(s.id){
+      seg=el("button","seg seg-chunk");
+      seg.style.setProperty("--c", cvar(s.cat));
+      seg.appendChild(el("span","let",s.t));
+      seg.appendChild(el("span","ipa",s.ipa||""));
+      seg.addEventListener("click",()=>showChunk(s.id));
+    } else {
+      seg=el("span","seg seg-plain");
+      seg.appendChild(el("span","let",s.t));
+      seg.appendChild(el("span","ipa"," "));
+    }
+    seg.style.animationDelay=(idx*40)+"ms";
+    row.appendChild(seg);
+  });
+  result.appendChild(row);
+
+  const anyChunk=segs.some(s=>(s.id&&!s.warn));
+  const anyWarn=segs.some(s=>s.warn);
+  document.getElementById("hint").style.display=(anyChunk||anyWarn)?"block":"none";
+  if(!anyChunk&&!anyWarn)
+    result.appendChild(el("div","hint","这个词按规则直读,没有需要特别标记的词块。"));
+  hidePanel();
+  document.getElementById("fb").classList.add("show");
+}
+
+function showChunk(id){
+  const ch=byId[id]; if(!ch) return;
+  if(ch.status==="excluded"){ showWarn(id); return; }
+  const p=document.getElementById("panel"); p.innerHTML="";
+  const head=el("div","p-head");
+  head.appendChild(el("span","p-pat", ch.pattern));
+  head.appendChild(el("span","p-ipa","/"+ch.ipa+"/"));
+  p.appendChild(head);
+
+  const meta=el("div","p-meta");
+  const dot=el("span","dot"); dot.style.background=cvar(ch.category);
+  meta.appendChild(dot);
+  meta.appendChild(el("span",null,(CAT[ch.category]?.label||ch.category)+" · "+(POS[ch.position]||ch.position)));
+  p.appendChild(meta);
+
+  const fam=familyIndex[id]||[];
+  const others=fam.filter(w=>w!==current);
+  p.appendChild(el("div","p-label","同块词(按词频排序,点击查看其拆解)" + (fam.length?(" · 共 "+fam.length+" 词"):"")));
+  if(others.length){
+    const chips=el("div","chips");
+    others.slice(0,40).forEach(wd=>{
+      const c=el("button","chip",wd);
+      c.addEventListener("click",()=>{ const i=document.getElementById("word"); i.value=wd; analyze(wd); window.scrollTo({top:0,behavior:"smooth"}); });
+      chips.appendChild(c);
+    });
+    p.appendChild(chips);
+  } else {
+    p.appendChild(el("div","note","数据中暂时只有这一个词用到该块。"));
+  }
+  if(ch.note) p.appendChild(el("div","note",ch.note));
+  p.classList.add("show");
+}
+
+function showWarn(id, heard){
+  const ch=byId[id]; if(!ch) return;
+  const p=document.getElementById("panel"); p.innerHTML="";
+  const head=el("div","p-head");
+  head.appendChild(el("span","p-pat", ch.pattern));
+  p.appendChild(head);
+  const meta=el("div","p-meta");
+  const dot=el("span","dot"); dot.style.background="var(--warn-line)";
+  meta.appendChild(dot);
+  meta.appendChild(el("span",null,"⚠ 读音不稳的滑头拼写,不作可靠词块"));
+  p.appendChild(meta);
+  if(heard) p.appendChild(el("div","p-label","在「"+current+"」里它读 /"+heard+"/。其它常见读音:"));
+  else p.appendChild(el("div","p-label","常见读音:"));
+  const box=el("div","readings");
+  (ch.readings||[]).forEach(r=>box.appendChild(el("span",null,r)));
+  if(!(ch.readings||[]).length) box.appendChild(el("span",null,"(多种读音,需结合具体单词)"));
+  p.appendChild(box);
+  if(ch.note) p.appendChild(el("div","note",ch.note));
+  p.classList.add("show");
+}
+
+function hidePanel(){ document.getElementById("panel").classList.remove("show"); }
+function hideAux(){ hidePanel(); document.getElementById("fb").classList.remove("show"); document.getElementById("hint").style.display="none"; }
+
+function renderLegend(){
+  const host=document.getElementById("legend"); host.innerHTML="";
+  const groups={};
+  for(const [cat,m] of Object.entries(CAT)){ (groups[m.group]=groups[m.group]||[]).push([cat,m]); }
+  for(const [g,items] of Object.entries(groups)){
+    const gd=el("div","leg-group"); gd.appendChild(el("h4",null,g));
+    const row=el("div","leg-row");
+    for(const [cat,m] of items){
+      const it=el("div","leg-item");
+      const dash = cat==="excluded" ? " dotted" : (cat==="magic-e" ? " dashed" : "");
+      const line=el("span","leg-line"+dash);
+      line.style.setProperty("--c", cat==="excluded"?"var(--warn-line)":cvar(cat));
+      it.appendChild(line); it.appendChild(el("span",null,m.label));
+      row.appendChild(it);
+    }
+    gd.appendChild(row); host.appendChild(gd);
+  }
+}
+
+// ── feedback log ─────────────────────────────────────────────────────────────
+function loadLog(){ const s=readCache("missLog"); if(Array.isArray(s)) LOG=s; refreshLog(); }
+function saveLog(){ try{ localStorage.setItem("missLog", JSON.stringify(LOG)); return true; }catch(e){ return false; } }
+function refreshLog(){
+  document.getElementById("logcount").textContent=LOG.length;
+  document.getElementById("export").disabled=LOG.length===0;
+  document.getElementById("clear").disabled=LOG.length===0;
+}
+function logFeedback(type){
+  if(!current){ toast("先拆解一个词"); return; }
+  const segs = currentMiss ? [] : (WORDS[current]||[]);
+  LOG.push({
+    word:current, type, miss:currentMiss,
+    chunks: segs.filter(s=>s.id).map(s=>({t:s.t,id:s.id,warn:!!s.warn})),
+    ts:new Date().toISOString(),
+  });
+  const ok=saveLog(); refreshLog();
+  toast(ok ? ("已记录:"+current+"("+LOG.length+" 条)") : "未能保存:浏览器存储不可用");
+}
+
+async function exportLog(){
+  if(!LOG.length){ toast("没有可复制的反馈"); return; }
+  const text=JSON.stringify({exported:new Date().toISOString(),count:LOG.length,entries:LOG},null,2);
+  let ok=false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text); ok=true;
+    }
+  }catch(e){}
+  if(!ok) ok=legacyCopy(text);
+  if(ok) toast("已复制 "+LOG.length+" 条到剪贴板");
+  else showCopyFallback(text);
+}
+function legacyCopy(text){
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="0"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok=document.execCommand("copy");
+    document.body.removeChild(ta); return ok;
+  }catch(e){ return false; }
+}
+function showCopyFallback(text){
+  const box=document.getElementById("copybox");
+  const ta=document.getElementById("copytext");
+  ta.value=text; box.classList.add("show");
+  ta.focus(); ta.select();
+}
+
+// ── toast ────────────────────────────────────────────────────────────────────
+let toastT=null;
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1800); }
+
+// ── wire up ──────────────────────────────────────────────────────────────────
+document.getElementById("go").addEventListener("click",()=>analyze(document.getElementById("word").value));
+document.getElementById("word").addEventListener("keydown",e=>{ if(e.key==="Enter") analyze(e.target.value); });
+document.querySelectorAll("#fb .fbtn").forEach(b=>b.addEventListener("click",()=>logFeedback(b.dataset.t)));
+document.getElementById("export").addEventListener("click",exportLog);
+document.getElementById("clear").addEventListener("click",()=>{ if(confirm("清空全部反馈日志?")){ LOG=[]; saveLog(); refreshLog(); toast("已清空"); } });
+document.getElementById("retry").addEventListener("click",loadData);
+document.getElementById("copyclose").addEventListener("click",()=>document.getElementById("copybox").classList.remove("show"));
+wirePicker("pick-chunks", o=>pendingChunks=o);
+wirePicker("pick-words", o=>pendingWords=o);
+
+renderLegend();
+loadLog();
+loadData();
+</script>
+</body>
+</html>

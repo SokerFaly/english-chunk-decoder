@@ -1,0 +1,2900 @@
+{
+  "schemaVersion": "0.1.0",
+  "dataVersion": "2026-06-20-seed",
+  "updated": "2026-06-20",
+  "phase": 0,
+  "description": "Seed inventory of high-frequency decodable English chunks. Hand-curated; scores to be computed in Phase 1.",
+  "notation": "ipa = General American display pronunciation. ARPABET per-word data comes from CMUdict in Phase 1; not stored at chunk level.",
+  "scoreStatus": "consistency & coverage are null until the Phase-1 pipeline computes them from CMUdict + SUBTLEX-US (no guessed numbers).",
+  "fieldDocs": {
+    "id": "stable unique key, '{pattern}_{position}'",
+    "pattern": "the letter sequence; '_' marks the split slot in VCe (a_e)",
+    "position": "initial | medial | final | any | split",
+    "ipa": "General American display pronunciation (single best reading)",
+    "category": "grouping for UI colour / filtering",
+    "examples": "sample words containing the chunk (Phase 1 builds a full index)",
+    "consistency": "0..1, P(reading | pattern, position) concentration; null until Phase 1",
+    "coverage": "frequency-weighted reach; null until Phase 1",
+    "status": "seed (curated) | confirmed (data-validated) | candidate | excluded (unstable)",
+    "matchType": "literal | vce (split a_e magic-e pattern)",
+    "readings": "present when multiple readings exist (esp. excluded chunks)",
+    "note": "optional human note"
+  },
+  "counts": {
+    "total": 174,
+    "seed": 164,
+    "excluded": 10,
+    "categories": 12
+  },
+  "categories": [
+    "syllable",
+    "affix-suffix",
+    "consonant-blend",
+    "consonant-le",
+    "digraph-trigraph",
+    "excluded",
+    "final-consonant-cluster",
+    "final-stable-syllable",
+    "magic-e",
+    "r-controlled",
+    "rime",
+    "vowel-team"
+  ],
+  "attribution": "Pronunciations align with CMUdict conventions; see /NOTICE.",
+  "chunks": [
+    {
+      "id": "bl_initial",
+      "pattern": "bl",
+      "position": "initial",
+      "ipa": "bl",
+      "category": "consonant-blend",
+      "examples": [
+        "black",
+        "blue",
+        "blame"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "cl_initial",
+      "pattern": "cl",
+      "position": "initial",
+      "ipa": "kl",
+      "category": "consonant-blend",
+      "examples": [
+        "class",
+        "clean",
+        "close"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "fl_initial",
+      "pattern": "fl",
+      "position": "initial",
+      "ipa": "fl",
+      "category": "consonant-blend",
+      "examples": [
+        "flag",
+        "floor",
+        "fly"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "gl_initial",
+      "pattern": "gl",
+      "position": "initial",
+      "ipa": "ɡl",
+      "category": "consonant-blend",
+      "examples": [
+        "glad",
+        "glass",
+        "global"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "pl_initial",
+      "pattern": "pl",
+      "position": "initial",
+      "ipa": "pl",
+      "category": "consonant-blend",
+      "examples": [
+        "place",
+        "plan",
+        "please"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sl_initial",
+      "pattern": "sl",
+      "position": "initial",
+      "ipa": "sl",
+      "category": "consonant-blend",
+      "examples": [
+        "sleep",
+        "slow",
+        "slide"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "br_initial",
+      "pattern": "br",
+      "position": "initial",
+      "ipa": "br",
+      "category": "consonant-blend",
+      "examples": [
+        "break",
+        "bring",
+        "brown"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "cr_initial",
+      "pattern": "cr",
+      "position": "initial",
+      "ipa": "kr",
+      "category": "consonant-blend",
+      "examples": [
+        "create",
+        "cross",
+        "cry"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "dr_initial",
+      "pattern": "dr",
+      "position": "initial",
+      "ipa": "dr",
+      "category": "consonant-blend",
+      "examples": [
+        "drink",
+        "drive",
+        "drop"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "fr_initial",
+      "pattern": "fr",
+      "position": "initial",
+      "ipa": "fr",
+      "category": "consonant-blend",
+      "examples": [
+        "free",
+        "fresh",
+        "front"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "gr_initial",
+      "pattern": "gr",
+      "position": "initial",
+      "ipa": "ɡr",
+      "category": "consonant-blend",
+      "examples": [
+        "great",
+        "green",
+        "grow"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "pr_initial",
+      "pattern": "pr",
+      "position": "initial",
+      "ipa": "pr",
+      "category": "consonant-blend",
+      "examples": [
+        "present",
+        "price",
+        "practice"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tr_initial",
+      "pattern": "tr",
+      "position": "initial",
+      "ipa": "tr",
+      "category": "consonant-blend",
+      "examples": [
+        "train",
+        "tree",
+        "trust"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sk_initial",
+      "pattern": "sk",
+      "position": "initial",
+      "ipa": "sk",
+      "category": "consonant-blend",
+      "examples": [
+        "skill",
+        "skin",
+        "sky"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sm_initial",
+      "pattern": "sm",
+      "position": "initial",
+      "ipa": "sm",
+      "category": "consonant-blend",
+      "examples": [
+        "small",
+        "smile",
+        "smoke"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sn_initial",
+      "pattern": "sn",
+      "position": "initial",
+      "ipa": "sn",
+      "category": "consonant-blend",
+      "examples": [
+        "snake",
+        "snow",
+        "snack"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sp_initial",
+      "pattern": "sp",
+      "position": "initial",
+      "ipa": "sp",
+      "category": "consonant-blend",
+      "examples": [
+        "speak",
+        "spend",
+        "sport"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "st_initial",
+      "pattern": "st",
+      "position": "initial",
+      "ipa": "st",
+      "category": "consonant-blend",
+      "examples": [
+        "stand",
+        "still",
+        "study"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sw_initial",
+      "pattern": "sw",
+      "position": "initial",
+      "ipa": "sw",
+      "category": "consonant-blend",
+      "examples": [
+        "swim",
+        "sweet",
+        "switch"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "scr_initial",
+      "pattern": "scr",
+      "position": "initial",
+      "ipa": "skr",
+      "category": "consonant-blend",
+      "examples": [
+        "screen",
+        "script",
+        "scroll"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "shr_initial",
+      "pattern": "shr",
+      "position": "initial",
+      "ipa": "ʃr",
+      "category": "consonant-blend",
+      "examples": [
+        "shrink",
+        "shrimp",
+        "shrub"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "spl_initial",
+      "pattern": "spl",
+      "position": "initial",
+      "ipa": "spl",
+      "category": "consonant-blend",
+      "examples": [
+        "split",
+        "splash",
+        "splendid"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "spr_initial",
+      "pattern": "spr",
+      "position": "initial",
+      "ipa": "spr",
+      "category": "consonant-blend",
+      "examples": [
+        "spring",
+        "spread",
+        "spray"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "str_initial",
+      "pattern": "str",
+      "position": "initial",
+      "ipa": "str",
+      "category": "consonant-blend",
+      "examples": [
+        "street",
+        "strong",
+        "structure"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "thr_initial",
+      "pattern": "thr",
+      "position": "initial",
+      "ipa": "θr",
+      "category": "consonant-blend",
+      "examples": [
+        "three",
+        "throw",
+        "through"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "squ_initial",
+      "pattern": "squ",
+      "position": "initial",
+      "ipa": "skw",
+      "category": "consonant-blend",
+      "examples": [
+        "square",
+        "squeeze",
+        "squash"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sh_any",
+      "pattern": "sh",
+      "position": "any",
+      "ipa": "ʃ",
+      "category": "digraph-trigraph",
+      "examples": [
+        "ship",
+        "short",
+        "finish"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ph_any",
+      "pattern": "ph",
+      "position": "any",
+      "ipa": "f",
+      "category": "digraph-trigraph",
+      "examples": [
+        "phone",
+        "photo",
+        "graph"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ck_final",
+      "pattern": "ck",
+      "position": "final",
+      "ipa": "k",
+      "category": "digraph-trigraph",
+      "examples": [
+        "back",
+        "check",
+        "stick"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "nk_final",
+      "pattern": "nk",
+      "position": "final",
+      "ipa": "ŋk",
+      "category": "digraph-trigraph",
+      "examples": [
+        "bank",
+        "think",
+        "drink"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tch_final",
+      "pattern": "tch",
+      "position": "final",
+      "ipa": "tʃ",
+      "category": "digraph-trigraph",
+      "examples": [
+        "match",
+        "watch",
+        "kitchen"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "dge_final",
+      "pattern": "dge",
+      "position": "final",
+      "ipa": "dʒ",
+      "category": "digraph-trigraph",
+      "examples": [
+        "bridge",
+        "judge",
+        "edge"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "qu_initial",
+      "pattern": "qu",
+      "position": "initial",
+      "ipa": "kw",
+      "category": "digraph-trigraph",
+      "examples": [
+        "quick",
+        "question",
+        "quiet"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ch_any",
+      "pattern": "ch",
+      "position": "any",
+      "ipa": "tʃ",
+      "category": "digraph-trigraph",
+      "examples": [
+        "chair",
+        "child",
+        "much"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "usually /tʃ/; also /k/ (chemistry), /ʃ/ (machine)"
+    },
+    {
+      "id": "th_any",
+      "pattern": "th",
+      "position": "any",
+      "ipa": "θ",
+      "category": "digraph-trigraph",
+      "examples": [
+        "think",
+        "this",
+        "three"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "/θ/ or /ð/ — both stable members of the th family",
+      "readings": [
+        "θ (think)",
+        "ð (this)"
+      ]
+    },
+    {
+      "id": "wh_initial",
+      "pattern": "wh",
+      "position": "initial",
+      "ipa": "w",
+      "category": "digraph-trigraph",
+      "examples": [
+        "what",
+        "when",
+        "white"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "usually /w/; /h/ in who, whole"
+    },
+    {
+      "id": "ng_final",
+      "pattern": "ng",
+      "position": "final",
+      "ipa": "ŋ",
+      "category": "digraph-trigraph",
+      "examples": [
+        "sing",
+        "long",
+        "English"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "wr_initial",
+      "pattern": "wr",
+      "position": "initial",
+      "ipa": "r",
+      "category": "digraph-trigraph",
+      "examples": [
+        "write",
+        "wrong",
+        "wrist"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "silent w"
+    },
+    {
+      "id": "kn_initial",
+      "pattern": "kn",
+      "position": "initial",
+      "ipa": "n",
+      "category": "digraph-trigraph",
+      "examples": [
+        "know",
+        "knife",
+        "knee"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "silent k"
+    },
+    {
+      "id": "gn_initial",
+      "pattern": "gn",
+      "position": "initial",
+      "ipa": "n",
+      "category": "digraph-trigraph",
+      "examples": [
+        "gnome",
+        "gnaw",
+        "gnat"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "silent g"
+    },
+    {
+      "id": "mb_final",
+      "pattern": "mb",
+      "position": "final",
+      "ipa": "m",
+      "category": "digraph-trigraph",
+      "examples": [
+        "lamb",
+        "climb",
+        "comb"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "silent b"
+    },
+    {
+      "id": "ct_final",
+      "pattern": "ct",
+      "position": "final",
+      "ipa": "kt",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "act",
+        "fact",
+        "direct"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ft_final",
+      "pattern": "ft",
+      "position": "final",
+      "ipa": "ft",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "left",
+        "soft",
+        "gift"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ld_final",
+      "pattern": "ld",
+      "position": "final",
+      "ipa": "ld",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "cold",
+        "field",
+        "child"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "lp_final",
+      "pattern": "lp",
+      "position": "final",
+      "ipa": "lp",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "help",
+        "gulp",
+        "scalp"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "lt_final",
+      "pattern": "lt",
+      "position": "final",
+      "ipa": "lt",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "salt",
+        "result",
+        "adult"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "mp_final",
+      "pattern": "mp",
+      "position": "final",
+      "ipa": "mp",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "jump",
+        "camp",
+        "lamp"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "nd_final",
+      "pattern": "nd",
+      "position": "final",
+      "ipa": "nd",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "hand",
+        "send",
+        "kind"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "nt_final",
+      "pattern": "nt",
+      "position": "final",
+      "ipa": "nt",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "plant",
+        "want",
+        "different"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "pt_final",
+      "pattern": "pt",
+      "position": "final",
+      "ipa": "pt",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "kept",
+        "slept",
+        "accept"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "xt_final",
+      "pattern": "xt",
+      "position": "final",
+      "ipa": "kst",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "next",
+        "text"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "nch_final",
+      "pattern": "nch",
+      "position": "final",
+      "ipa": "ntʃ",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "lunch",
+        "branch",
+        "French"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "st_final",
+      "pattern": "st",
+      "position": "final",
+      "ipa": "st",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "best",
+        "fast",
+        "trust"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sk_final",
+      "pattern": "sk",
+      "position": "final",
+      "ipa": "sk",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "task",
+        "desk",
+        "risk"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sp_final",
+      "pattern": "sp",
+      "position": "final",
+      "ipa": "sp",
+      "category": "final-consonant-cluster",
+      "examples": [
+        "grasp",
+        "crisp",
+        "wasp"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ai_medial",
+      "pattern": "ai",
+      "position": "medial",
+      "ipa": "eɪ",
+      "category": "vowel-team",
+      "examples": [
+        "rain",
+        "train",
+        "wait"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "ai usually mid-word"
+    },
+    {
+      "id": "ay_final",
+      "pattern": "ay",
+      "position": "final",
+      "ipa": "eɪ",
+      "category": "vowel-team",
+      "examples": [
+        "day",
+        "play",
+        "stay"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "ay usually word-final"
+    },
+    {
+      "id": "ee_any",
+      "pattern": "ee",
+      "position": "any",
+      "ipa": "i",
+      "category": "vowel-team",
+      "examples": [
+        "see",
+        "green",
+        "sleep"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "oa_medial",
+      "pattern": "oa",
+      "position": "medial",
+      "ipa": "oʊ",
+      "category": "vowel-team",
+      "examples": [
+        "boat",
+        "road",
+        "coat"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "oi_medial",
+      "pattern": "oi",
+      "position": "medial",
+      "ipa": "ɔɪ",
+      "category": "vowel-team",
+      "examples": [
+        "coin",
+        "point",
+        "voice"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "oi usually mid-word"
+    },
+    {
+      "id": "oy_final",
+      "pattern": "oy",
+      "position": "final",
+      "ipa": "ɔɪ",
+      "category": "vowel-team",
+      "examples": [
+        "boy",
+        "enjoy",
+        "toy"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal",
+      "note": "oy usually word-final"
+    },
+    {
+      "id": "aw_any",
+      "pattern": "aw",
+      "position": "any",
+      "ipa": "ɔ",
+      "category": "vowel-team",
+      "examples": [
+        "saw",
+        "draw",
+        "law"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "igh_any",
+      "pattern": "igh",
+      "position": "any",
+      "ipa": "aɪ",
+      "category": "vowel-team",
+      "examples": [
+        "high",
+        "light",
+        "night"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ar_any",
+      "pattern": "ar",
+      "position": "any",
+      "ipa": "ɑr",
+      "category": "r-controlled",
+      "examples": [
+        "car",
+        "start",
+        "dark"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "or_any",
+      "pattern": "or",
+      "position": "any",
+      "ipa": "ɔr",
+      "category": "r-controlled",
+      "examples": [
+        "corn",
+        "short",
+        "sport"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ore_any",
+      "pattern": "ore",
+      "position": "any",
+      "ipa": "ɔr",
+      "category": "r-controlled",
+      "examples": [
+        "more",
+        "store",
+        "before"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "er_any",
+      "pattern": "er",
+      "position": "any",
+      "ipa": "ɝ",
+      "category": "r-controlled",
+      "examples": [
+        "her",
+        "term",
+        "person"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ir_any",
+      "pattern": "ir",
+      "position": "any",
+      "ipa": "ɝ",
+      "category": "r-controlled",
+      "examples": [
+        "bird",
+        "first",
+        "shirt"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ur_any",
+      "pattern": "ur",
+      "position": "any",
+      "ipa": "ɝ",
+      "category": "r-controlled",
+      "examples": [
+        "turn",
+        "hurt",
+        "nurse"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "a_e_split",
+      "pattern": "a_e",
+      "position": "split",
+      "ipa": "eɪ",
+      "category": "magic-e",
+      "examples": [
+        "make",
+        "name",
+        "late"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "vce"
+    },
+    {
+      "id": "i_e_split",
+      "pattern": "i_e",
+      "position": "split",
+      "ipa": "aɪ",
+      "category": "magic-e",
+      "examples": [
+        "time",
+        "like",
+        "drive"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "vce"
+    },
+    {
+      "id": "o_e_split",
+      "pattern": "o_e",
+      "position": "split",
+      "ipa": "oʊ",
+      "category": "magic-e",
+      "examples": [
+        "home",
+        "hope",
+        "close"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "vce"
+    },
+    {
+      "id": "u_e_split",
+      "pattern": "u_e",
+      "position": "split",
+      "ipa": "ju",
+      "category": "magic-e",
+      "examples": [
+        "cute",
+        "use",
+        "rule"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "vce",
+      "note": "/ju/ or /u/ depending on word"
+    },
+    {
+      "id": "ack_final",
+      "pattern": "ack",
+      "position": "final",
+      "ipa": "æk",
+      "category": "rime",
+      "examples": [
+        "back",
+        "pack",
+        "track"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ad_final",
+      "pattern": "ad",
+      "position": "final",
+      "ipa": "æd",
+      "category": "rime",
+      "examples": [
+        "bad",
+        "dad",
+        "sad"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ag_final",
+      "pattern": "ag",
+      "position": "final",
+      "ipa": "æɡ",
+      "category": "rime",
+      "examples": [
+        "bag",
+        "flag",
+        "tag"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "am_final",
+      "pattern": "am",
+      "position": "final",
+      "ipa": "æm",
+      "category": "rime",
+      "examples": [
+        "jam",
+        "ham",
+        "exam"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "an_final",
+      "pattern": "an",
+      "position": "final",
+      "ipa": "æn",
+      "category": "rime",
+      "examples": [
+        "man",
+        "plan",
+        "can"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "and_final",
+      "pattern": "and",
+      "position": "final",
+      "ipa": "ænd",
+      "category": "rime",
+      "examples": [
+        "hand",
+        "land",
+        "stand"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ank_final",
+      "pattern": "ank",
+      "position": "final",
+      "ipa": "æŋk",
+      "category": "rime",
+      "examples": [
+        "bank",
+        "tank",
+        "thank"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ap_final",
+      "pattern": "ap",
+      "position": "final",
+      "ipa": "æp",
+      "category": "rime",
+      "examples": [
+        "map",
+        "gap",
+        "trap"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ash_final",
+      "pattern": "ash",
+      "position": "final",
+      "ipa": "æʃ",
+      "category": "rime",
+      "examples": [
+        "cash",
+        "flash",
+        "crash"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ask_final",
+      "pattern": "ask",
+      "position": "final",
+      "ipa": "æsk",
+      "category": "rime",
+      "examples": [
+        "task",
+        "mask",
+        "ask"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "at_final",
+      "pattern": "at",
+      "position": "final",
+      "ipa": "æt",
+      "category": "rime",
+      "examples": [
+        "cat",
+        "flat",
+        "that"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ed_final",
+      "pattern": "ed",
+      "position": "final",
+      "ipa": "ɛd",
+      "category": "rime",
+      "examples": [
+        "bed",
+        "red",
+        "fed"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ell_final",
+      "pattern": "ell",
+      "position": "final",
+      "ipa": "ɛl",
+      "category": "rime",
+      "examples": [
+        "bell",
+        "tell",
+        "sell"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "end_final",
+      "pattern": "end",
+      "position": "final",
+      "ipa": "ɛnd",
+      "category": "rime",
+      "examples": [
+        "send",
+        "bend",
+        "spend"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ent_final",
+      "pattern": "ent",
+      "position": "final",
+      "ipa": "ɛnt",
+      "category": "rime",
+      "examples": [
+        "sent",
+        "went",
+        "rent"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "est_final",
+      "pattern": "est",
+      "position": "final",
+      "ipa": "ɛst",
+      "category": "rime",
+      "examples": [
+        "best",
+        "rest",
+        "test"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "et_final",
+      "pattern": "et",
+      "position": "final",
+      "ipa": "ɛt",
+      "category": "rime",
+      "examples": [
+        "get",
+        "let",
+        "wet"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ick_final",
+      "pattern": "ick",
+      "position": "final",
+      "ipa": "ɪk",
+      "category": "rime",
+      "examples": [
+        "pick",
+        "quick",
+        "sick"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ig_final",
+      "pattern": "ig",
+      "position": "final",
+      "ipa": "ɪɡ",
+      "category": "rime",
+      "examples": [
+        "big",
+        "dig",
+        "pig"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ill_final",
+      "pattern": "ill",
+      "position": "final",
+      "ipa": "ɪl",
+      "category": "rime",
+      "examples": [
+        "fill",
+        "still",
+        "will"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "in_final",
+      "pattern": "in",
+      "position": "final",
+      "ipa": "ɪn",
+      "category": "rime",
+      "examples": [
+        "bin",
+        "thin",
+        "skin"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ink_final",
+      "pattern": "ink",
+      "position": "final",
+      "ipa": "ɪŋk",
+      "category": "rime",
+      "examples": [
+        "pink",
+        "think",
+        "drink"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ip_final",
+      "pattern": "ip",
+      "position": "final",
+      "ipa": "ɪp",
+      "category": "rime",
+      "examples": [
+        "ship",
+        "trip",
+        "slip"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "it_final",
+      "pattern": "it",
+      "position": "final",
+      "ipa": "ɪt",
+      "category": "rime",
+      "examples": [
+        "fit",
+        "hit",
+        "sit"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ock_final",
+      "pattern": "ock",
+      "position": "final",
+      "ipa": "ɑk",
+      "category": "rime",
+      "examples": [
+        "block",
+        "clock",
+        "rock"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "og_final",
+      "pattern": "og",
+      "position": "final",
+      "ipa": "ɔɡ",
+      "category": "rime",
+      "examples": [
+        "dog",
+        "fog",
+        "log"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "op_final",
+      "pattern": "op",
+      "position": "final",
+      "ipa": "ɑp",
+      "category": "rime",
+      "examples": [
+        "drop",
+        "shop",
+        "stop"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ot_final",
+      "pattern": "ot",
+      "position": "final",
+      "ipa": "ɑt",
+      "category": "rime",
+      "examples": [
+        "hot",
+        "not",
+        "spot"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "uck_final",
+      "pattern": "uck",
+      "position": "final",
+      "ipa": "ʌk",
+      "category": "rime",
+      "examples": [
+        "luck",
+        "truck",
+        "stuck"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ug_final",
+      "pattern": "ug",
+      "position": "final",
+      "ipa": "ʌɡ",
+      "category": "rime",
+      "examples": [
+        "bug",
+        "hug",
+        "drug"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ump_final",
+      "pattern": "ump",
+      "position": "final",
+      "ipa": "ʌmp",
+      "category": "rime",
+      "examples": [
+        "jump",
+        "pump",
+        "bump"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "unk_final",
+      "pattern": "unk",
+      "position": "final",
+      "ipa": "ʌŋk",
+      "category": "rime",
+      "examples": [
+        "junk",
+        "sunk",
+        "trunk"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "un_final",
+      "pattern": "un",
+      "position": "final",
+      "ipa": "ʌn",
+      "category": "rime",
+      "examples": [
+        "fun",
+        "run",
+        "sun"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ust_final",
+      "pattern": "ust",
+      "position": "final",
+      "ipa": "ʌst",
+      "category": "rime",
+      "examples": [
+        "must",
+        "trust",
+        "dust"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tion_final",
+      "pattern": "tion",
+      "position": "final",
+      "ipa": "ʃən",
+      "category": "final-stable-syllable",
+      "examples": [
+        "nation",
+        "action",
+        "education"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "cian_final",
+      "pattern": "cian",
+      "position": "final",
+      "ipa": "ʃən",
+      "category": "final-stable-syllable",
+      "examples": [
+        "musician",
+        "politician",
+        "technician"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ture_final",
+      "pattern": "ture",
+      "position": "final",
+      "ipa": "tʃər",
+      "category": "final-stable-syllable",
+      "examples": [
+        "picture",
+        "culture",
+        "structure"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "cial_final",
+      "pattern": "cial",
+      "position": "final",
+      "ipa": "ʃəl",
+      "category": "final-stable-syllable",
+      "examples": [
+        "social",
+        "special",
+        "official"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tial_final",
+      "pattern": "tial",
+      "position": "final",
+      "ipa": "ʃəl",
+      "category": "final-stable-syllable",
+      "examples": [
+        "partial",
+        "essential",
+        "potential"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "cious_final",
+      "pattern": "cious",
+      "position": "final",
+      "ipa": "ʃəs",
+      "category": "final-stable-syllable",
+      "examples": [
+        "precious",
+        "delicious",
+        "conscious"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tious_final",
+      "pattern": "tious",
+      "position": "final",
+      "ipa": "ʃəs",
+      "category": "final-stable-syllable",
+      "examples": [
+        "cautious",
+        "ambitious",
+        "infectious"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "gious_final",
+      "pattern": "gious",
+      "position": "final",
+      "ipa": "dʒəs",
+      "category": "final-stable-syllable",
+      "examples": [
+        "religious",
+        "contagious",
+        "prestigious"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ble_final",
+      "pattern": "ble",
+      "position": "final",
+      "ipa": "bəl",
+      "category": "consonant-le",
+      "examples": [
+        "table",
+        "possible",
+        "trouble"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "cle_final",
+      "pattern": "cle",
+      "position": "final",
+      "ipa": "kəl",
+      "category": "consonant-le",
+      "examples": [
+        "cycle",
+        "circle",
+        "article"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "dle_final",
+      "pattern": "dle",
+      "position": "final",
+      "ipa": "dəl",
+      "category": "consonant-le",
+      "examples": [
+        "middle",
+        "handle",
+        "candle"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "fle_final",
+      "pattern": "fle",
+      "position": "final",
+      "ipa": "fəl",
+      "category": "consonant-le",
+      "examples": [
+        "waffle",
+        "rifle",
+        "ruffle"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "gle_final",
+      "pattern": "gle",
+      "position": "final",
+      "ipa": "ɡəl",
+      "category": "consonant-le",
+      "examples": [
+        "single",
+        "struggle",
+        "angle"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "kle_final",
+      "pattern": "kle",
+      "position": "final",
+      "ipa": "kəl",
+      "category": "consonant-le",
+      "examples": [
+        "ankle",
+        "sparkle",
+        "wrinkle"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ple_final",
+      "pattern": "ple",
+      "position": "final",
+      "ipa": "pəl",
+      "category": "consonant-le",
+      "examples": [
+        "simple",
+        "people",
+        "example"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tle_final",
+      "pattern": "tle",
+      "position": "final",
+      "ipa": "təl",
+      "category": "consonant-le",
+      "examples": [
+        "little",
+        "bottle",
+        "title"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "zle_final",
+      "pattern": "zle",
+      "position": "final",
+      "ipa": "zəl",
+      "category": "consonant-le",
+      "examples": [
+        "puzzle",
+        "drizzle",
+        "dazzle"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ing_final",
+      "pattern": "ing",
+      "position": "final",
+      "ipa": "ɪŋ",
+      "category": "affix-suffix",
+      "examples": [
+        "working",
+        "reading",
+        "studying"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "er_final",
+      "pattern": "er",
+      "position": "final",
+      "ipa": "ər",
+      "category": "affix-suffix",
+      "examples": [
+        "teacher",
+        "worker",
+        "faster"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ous_final",
+      "pattern": "ous",
+      "position": "final",
+      "ipa": "əs",
+      "category": "affix-suffix",
+      "examples": [
+        "famous",
+        "dangerous",
+        "nervous"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ment_final",
+      "pattern": "ment",
+      "position": "final",
+      "ipa": "mənt",
+      "category": "affix-suffix",
+      "examples": [
+        "movement",
+        "government",
+        "development"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ness_final",
+      "pattern": "ness",
+      "position": "final",
+      "ipa": "nəs",
+      "category": "affix-suffix",
+      "examples": [
+        "kindness",
+        "darkness",
+        "happiness"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "less_final",
+      "pattern": "less",
+      "position": "final",
+      "ipa": "ləs",
+      "category": "affix-suffix",
+      "examples": [
+        "careless",
+        "hopeless",
+        "useless"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ful_final",
+      "pattern": "ful",
+      "position": "final",
+      "ipa": "fəl",
+      "category": "affix-suffix",
+      "examples": [
+        "helpful",
+        "useful",
+        "beautiful"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ly_final",
+      "pattern": "ly",
+      "position": "final",
+      "ipa": "li",
+      "category": "affix-suffix",
+      "examples": [
+        "slowly",
+        "clearly",
+        "usually"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ish_final",
+      "pattern": "ish",
+      "position": "final",
+      "ipa": "ɪʃ",
+      "category": "affix-suffix",
+      "examples": [
+        "selfish",
+        "childish",
+        "British"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "able_final",
+      "pattern": "able",
+      "position": "final",
+      "ipa": "əbəl",
+      "category": "affix-suffix",
+      "examples": [
+        "comfortable",
+        "readable",
+        "acceptable"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ible_final",
+      "pattern": "ible",
+      "position": "final",
+      "ipa": "əbəl",
+      "category": "affix-suffix",
+      "examples": [
+        "possible",
+        "visible",
+        "responsible"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ive_final",
+      "pattern": "ive",
+      "position": "final",
+      "ipa": "ɪv",
+      "category": "affix-suffix",
+      "examples": [
+        "active",
+        "effective",
+        "positive"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ic_final",
+      "pattern": "ic",
+      "position": "final",
+      "ipa": "ɪk",
+      "category": "affix-suffix",
+      "examples": [
+        "basic",
+        "public",
+        "economic"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ical_final",
+      "pattern": "ical",
+      "position": "final",
+      "ipa": "ɪkəl",
+      "category": "affix-suffix",
+      "examples": [
+        "logical",
+        "practical",
+        "historical"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "al_final",
+      "pattern": "al",
+      "position": "final",
+      "ipa": "əl",
+      "category": "affix-suffix",
+      "examples": [
+        "normal",
+        "personal",
+        "natural"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ity_final",
+      "pattern": "ity",
+      "position": "final",
+      "ipa": "əti",
+      "category": "affix-suffix",
+      "examples": [
+        "ability",
+        "quality",
+        "activity"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ize_final",
+      "pattern": "ize",
+      "position": "final",
+      "ipa": "aɪz",
+      "category": "affix-suffix",
+      "examples": [
+        "realize",
+        "organize",
+        "modernize"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ify_final",
+      "pattern": "ify",
+      "position": "final",
+      "ipa": "ɪfaɪ",
+      "category": "affix-suffix",
+      "examples": [
+        "identify",
+        "simplify",
+        "clarify"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "en_final",
+      "pattern": "en",
+      "position": "final",
+      "ipa": "ən",
+      "category": "affix-suffix",
+      "examples": [
+        "strengthen",
+        "widen",
+        "shorten"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ist_final",
+      "pattern": "ist",
+      "position": "final",
+      "ipa": "ɪst",
+      "category": "affix-suffix",
+      "examples": [
+        "artist",
+        "scientist",
+        "tourist"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ism_final",
+      "pattern": "ism",
+      "position": "final",
+      "ipa": "ɪzəm",
+      "category": "affix-suffix",
+      "examples": [
+        "realism",
+        "tourism",
+        "capitalism"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "ship_final",
+      "pattern": "ship",
+      "position": "final",
+      "ipa": "ʃɪp",
+      "category": "affix-suffix",
+      "examples": [
+        "friendship",
+        "leadership",
+        "relationship"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "hood_final",
+      "pattern": "hood",
+      "position": "final",
+      "ipa": "hʊd",
+      "category": "affix-suffix",
+      "examples": [
+        "childhood",
+        "neighborhood",
+        "adulthood"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "dom_final",
+      "pattern": "dom",
+      "position": "final",
+      "ipa": "dəm",
+      "category": "affix-suffix",
+      "examples": [
+        "freedom",
+        "kingdom",
+        "wisdom"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "un_initial",
+      "pattern": "un",
+      "position": "initial",
+      "ipa": "ʌn",
+      "category": "syllable",
+      "examples": [
+        "unhappy",
+        "unfair",
+        "unknown"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "non_initial",
+      "pattern": "non",
+      "position": "initial",
+      "ipa": "nɑn",
+      "category": "syllable",
+      "examples": [
+        "nonstop",
+        "nonverbal",
+        "nonfiction"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "mis_initial",
+      "pattern": "mis",
+      "position": "initial",
+      "ipa": "mɪs",
+      "category": "syllable",
+      "examples": [
+        "mistake",
+        "misuse",
+        "misunderstand"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "over_initial",
+      "pattern": "over",
+      "position": "initial",
+      "ipa": "oʊvər",
+      "category": "syllable",
+      "examples": [
+        "overwork",
+        "overseas",
+        "overweight"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "under_initial",
+      "pattern": "under",
+      "position": "initial",
+      "ipa": "ʌndər",
+      "category": "syllable",
+      "examples": [
+        "understand",
+        "underground",
+        "underpaid"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "out_initial",
+      "pattern": "out",
+      "position": "initial",
+      "ipa": "aʊt",
+      "category": "syllable",
+      "examples": [
+        "outdoor",
+        "outside",
+        "outperform"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "up_initial",
+      "pattern": "up",
+      "position": "initial",
+      "ipa": "ʌp",
+      "category": "syllable",
+      "examples": [
+        "update",
+        "upgrade",
+        "upload"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "down_initial",
+      "pattern": "down",
+      "position": "initial",
+      "ipa": "daʊn",
+      "category": "syllable",
+      "examples": [
+        "download",
+        "downtown",
+        "downside"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "super_initial",
+      "pattern": "super",
+      "position": "initial",
+      "ipa": "supər",
+      "category": "syllable",
+      "examples": [
+        "supermarket",
+        "superhero",
+        "superpower"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "sub_initial",
+      "pattern": "sub",
+      "position": "initial",
+      "ipa": "sʌb",
+      "category": "syllable",
+      "examples": [
+        "subway",
+        "subtitle",
+        "subgroup"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "micro_initial",
+      "pattern": "micro",
+      "position": "initial",
+      "ipa": "maɪkroʊ",
+      "category": "syllable",
+      "examples": [
+        "microphone",
+        "microchip",
+        "microwave"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "auto_initial",
+      "pattern": "auto",
+      "position": "initial",
+      "ipa": "ɔtoʊ",
+      "category": "syllable",
+      "examples": [
+        "automatic",
+        "autograph",
+        "autopilot"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "mini_initial",
+      "pattern": "mini",
+      "position": "initial",
+      "ipa": "mɪni",
+      "category": "syllable",
+      "examples": [
+        "minimum",
+        "minibus",
+        "miniseries"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "post_initial",
+      "pattern": "post",
+      "position": "initial",
+      "ipa": "poʊst",
+      "category": "syllable",
+      "examples": [
+        "postwar",
+        "postgraduate",
+        "postpaid"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "bi_initial",
+      "pattern": "bi",
+      "position": "initial",
+      "ipa": "baɪ",
+      "category": "syllable",
+      "examples": [
+        "bicycle",
+        "bilingual",
+        "bilateral"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "tri_initial",
+      "pattern": "tri",
+      "position": "initial",
+      "ipa": "traɪ",
+      "category": "syllable",
+      "examples": [
+        "triangle",
+        "tripod",
+        "trilingual"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "seed",
+      "matchType": "literal"
+    },
+    {
+      "id": "re_initial",
+      "pattern": "re",
+      "position": "initial",
+      "ipa": "rɪ",
+      "category": "excluded",
+      "examples": [
+        "return",
+        "redo",
+        "recover"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "note": "prefix 're-'=again ~ /ri/, but lexical 're' varies; not a stable phonetic chunk (D13)",
+      "readings": [
+        "ri (redo, rebuild)",
+        "rɪ (return, receive)"
+      ]
+    },
+    {
+      "id": "ough_any",
+      "pattern": "ough",
+      "position": "any",
+      "ipa": "ɔ",
+      "category": "excluded",
+      "examples": [
+        "through",
+        "though",
+        "thought",
+        "rough",
+        "cough"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "note": "five+ readings",
+      "readings": [
+        "u (through)",
+        "oʊ (though)",
+        "ɔ (thought)",
+        "ʌf (rough)",
+        "ɔf (cough)"
+      ]
+    },
+    {
+      "id": "ea_any",
+      "pattern": "ea",
+      "position": "any",
+      "ipa": "i",
+      "category": "excluded",
+      "examples": [
+        "team",
+        "head",
+        "break"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "i (team)",
+        "ɛ (head)",
+        "eɪ (break)"
+      ]
+    },
+    {
+      "id": "oo_any",
+      "pattern": "oo",
+      "position": "any",
+      "ipa": "u",
+      "category": "excluded",
+      "examples": [
+        "food",
+        "good",
+        "blood"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "u (food)",
+        "ʊ (good)",
+        "ʌ (blood)"
+      ]
+    },
+    {
+      "id": "ou_any",
+      "pattern": "ou",
+      "position": "any",
+      "ipa": "aʊ",
+      "category": "excluded",
+      "examples": [
+        "out",
+        "young",
+        "soul",
+        "could"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "aʊ (out)",
+        "ʌ (young)",
+        "oʊ (soul)",
+        "ʊ (could)"
+      ]
+    },
+    {
+      "id": "ow_any",
+      "pattern": "ow",
+      "position": "any",
+      "ipa": "aʊ",
+      "category": "excluded",
+      "examples": [
+        "cow",
+        "snow"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "aʊ (cow)",
+        "oʊ (snow)"
+      ]
+    },
+    {
+      "id": "ie_any",
+      "pattern": "ie",
+      "position": "any",
+      "ipa": "i",
+      "category": "excluded",
+      "examples": [
+        "field",
+        "pie",
+        "friend"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "i (field)",
+        "aɪ (pie)",
+        "ɛ (friend)"
+      ]
+    },
+    {
+      "id": "ear_any",
+      "pattern": "ear",
+      "position": "any",
+      "ipa": "ɪr",
+      "category": "excluded",
+      "examples": [
+        "hear",
+        "bear",
+        "heart"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "ɪr (hear)",
+        "ɛr (bear)",
+        "ɑr (heart)"
+      ]
+    },
+    {
+      "id": "ate_final",
+      "pattern": "ate",
+      "position": "final",
+      "ipa": "eɪt",
+      "category": "excluded",
+      "examples": [
+        "create",
+        "private",
+        "accurate"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "note": "verb /eɪt/ vs unstressed noun/adj /ət/",
+      "readings": [
+        "eɪt (create)",
+        "ət (private, accurate)"
+      ]
+    },
+    {
+      "id": "gh_any",
+      "pattern": "gh",
+      "position": "any",
+      "ipa": "f",
+      "category": "excluded",
+      "examples": [
+        "ghost",
+        "laugh",
+        "night"
+      ],
+      "consistency": null,
+      "coverage": null,
+      "status": "excluded",
+      "matchType": "literal",
+      "readings": [
+        "ɡ (ghost)",
+        "f (laugh)",
+        "silent (night)"
+      ]
+    }
+  ]
+}

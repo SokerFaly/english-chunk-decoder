@@ -1,0 +1,75 @@
+NOTICE
+======
+
+This project redistributes and builds upon third-party data. The
+acknowledgements below satisfy the attribution requirements of those
+sources.
+（本文件用于满足两个数据源许可所要求的署名义务，请勿删除。）
+
+================================================================
+1. CMU Pronouncing Dictionary (CMUdict)
+================================================================
+Source : http://www.speech.cs.cmu.edu/cgi-bin/cmudict
+         https://github.com/cmusphinx/cmudict
+Copyright (C) 1993-2015 Carnegie Mellon University.
+License : BSD-2-Clause (Simplified BSD).
+
+CMUdict is an open-source, machine-readable pronunciation dictionary for
+North American English (ARPABET notation, 134,000+ entries), created and
+maintained by the Speech Group at Carnegie Mellon University. Use for any
+research or commercial purpose is unrestricted; redistribution requires
+acknowledging its origin.
+
+Scope note: this repository does NOT redistribute the raw CMUdict
+dictionary file. CMUdict is consumed at build time via the `cmudict` PyPI
+package (which carries CMUdict's own BSD-2-Clause license upstream). What
+ships here is only *derived* data — per-chunk statistics and per-word
+verified segmentations in data/*.json — for which this acknowledgement of
+CMUdict's origin is provided.
+
+================================================================
+2. SUBTLEX-US word frequencies
+================================================================
+Source  : http://crr.ugent.be/programs-data/subtitle-frequencies
+Authors : Marc Brysbaert, Boris New, Emmanuel Keuleers, et al.
+License : Freely available with attribution (terms described as similar
+          to Creative Commons Attribution-ShareAlike). See the source
+          site for the authoritative terms.
+
+SUBTLEX-US provides American English word-form frequencies and Zipf-scale
+values derived from a film/TV subtitle corpus.
+
+Implementation note: in the current pipeline, word frequencies are obtained
+through the `wordfreq` Python package (MIT-licensed; an offline, reproducible
+Zipf-frequency source explicitly accepted as the SUBTLEX-US stand-in in
+DECISIONS D6/D18), not by parsing the raw SUBTLEX-US table. wordfreq's
+English frequencies draw on multiple corpora; SUBTLEX-US is cited below as
+the originally-selected source and for the Zipf scale. To use the raw
+SUBTLEX-US table instead, swap the frequency call in pipeline/build.py.
+
+Please cite:
+
+  Brysbaert, M., & New, B. (2009). Moving beyond Kučera and Francis:
+  A critical evaluation of current word frequency norms and the
+  introduction of a new and improved word frequency measure for
+  American English. Behavior Research Methods, 41, 977-990.
+
+  Brysbaert, M., New, B., & Keuleers, E. (2012). Adding Part-of-Speech
+  information to the SUBTLEX-US word frequencies. Behavior Research
+  Methods, 44, 991-997.
+
+  van Heuven, W. J. B., Mandera, P., Keuleers, E., & Brysbaert, M.
+  (2014). SUBTLEX-UK: A new and improved word frequency database for
+  British English. Quarterly Journal of Experimental Psychology, 67,
+  1176-1190.  [Introduces the Zipf frequency scale.]
+
+================================================================
+Note on scope
+================================================================
+Word frequencies (via wordfreq / SUBTLEX-US) are used only as an offline
+input to the scoring pipeline. The app ships only *derived* data — chunk
+statistics (data/chunks.json) and per-word verified segmentations
+(data/word_chunks.json) — and neither the verbatim frequency table nor the
+raw CMUdict dictionary file. CMUdict's BSD-2-Clause license applies to the
+CMUdict data upstream (via the `cmudict` package); this NOTICE provides the
+required attribution.
